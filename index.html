@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shinthy Kethy Raj — Birthday World</title>
+<style>
+  :root {
+    --sky-top: #60c5f1;
+    --sky-mid: #bae6fd;
+    --sky-bottom: #fef9c3;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-dark: #0f172a;
+    --pink-dark: #be185d;
+    --pink-mid: #ec4899;
+    --pink-light: #fbcfe8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Entry Birthday Card Screen */
+  .entry-gate {
+    position: fixed; inset: 0; z-index: 300;
+    background: linear-gradient(135deg, #fbcfe8 0%, #bae6fd 50%, #fef9c3 100%);
+    display: flex; justify-content: center; align-items: center; padding: 20px;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s ease;
+    overflow-y: auto;
+  }
+  .entry-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  
+  .entry-card {
+    max-width: 480px; width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 36px; padding: 34px 28px;
+    border: 7px solid #fff;
+    box-shadow: 0 24px 60px rgba(107, 33, 168, 0.22), inset 0 0 20px rgba(253, 230, 138, 0.4);
+    text-align: center;
+    position: relative;
+    animation: cardPulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes cardPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.02); }
+  }
+  
+  .card-top-decor {
+    font-size: 3.2rem; margin-bottom: 12px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    animation: bounce 1.8s infinite ease-in-out alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+
+  .entry-wish {
+    font-size: 2.1rem; font-weight: 900;
+    background: linear-gradient(45deg, #db2777, #7c3aed);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 8px;
+  }
+  .entry-name {
+    font-size: 2.3rem; font-weight: 900;
+    color: #be185d;
+    text-shadow: 0 2px 0 #fde68a, 0 4px 12px rgba(219,39,119,0.25);
+    margin: 10px 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .decor-badges {
+    display: flex; justify-content: center; gap: 8px; margin-bottom: 24px;
+    font-size: 1.25rem; font-weight: 800; color: #4338ca;
+  }
+  .decor-badge {
+    background: #fef3c7; border: 2px solid #fbbf24; border-radius: 999px;
+    padding: 5px 14px; box-shadow: 0 3px 0 #d97706;
+  }
+
+  /* Enter Button */
+  .btn-enter {
+    background: linear-gradient(180deg, #f59e0b, #ea580c);
+    color: white; font-size: 1.35rem; font-weight: 900;
+    padding: 14px 38px; border-radius: 999px; border: none; cursor: pointer;
+    box-shadow: 0 6px 0 #9a3412, 0 12px 24px rgba(234,88,12,0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-enter:hover { filter: brightness(1.08); }
+  .btn-enter:active { transform: translateY(4px); box-shadow: 0 2px 0 #9a3412, 0 6px 14px rgba(234,88,12,0.35); }
+
+  /* Clouds & Bunting */
+  .clouds { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .cloud {
+    position: absolute; background: rgba(255, 255, 255, 0.88); border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(255,255,255,0.6); animation: floatCloud linear infinite;
+  }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+  .cloud::before { width: 55%; height: 140%; top: -55%; left: 15%; }
+  .cloud::after { width: 42%; height: 115%; top: -40%; right: 16%; }
+  @keyframes floatCloud { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 260px)); } }
+
+  .bunting { position: fixed; top: 0; left: 0; right: 0; height: 40px; display: flex; justify-content: space-around; pointer-events: none; z-index: 15; }
+  .flag {
+    width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 32px solid #f43f5e;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.16)); transform-origin: top center; animation: sway 3s ease-in-out infinite alternate;
+  }
+  .flag:nth-child(2n) { border-top-color: #fbbf24; animation-delay: -0.5s; }
+  .flag:nth-child(3n) { border-top-color: #38bdf8; animation-delay: -1s; }
+  .flag:nth-child(4n) { border-top-color: #34d399; animation-delay: -1.5s; }
+  .flag:nth-child(5n) { border-top-color: #a78bfa; animation-delay: -2s; }
+  @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+  #flowerLayer { position: fixed; inset: 0; pointer-events: none; z-index: 18; overflow: hidden; }
+  .flower {
+    position: absolute; bottom: -60px; font-size: 28px;
+    animation: riseFlower linear forwards;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.14));
+  }
+  @keyframes riseFlower {
+    0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(-115vh) translateX(var(--drift, 40px)) rotate(340deg) scale(1.15); opacity: 0; }
+  }
+
+  /* HUD */
+  .hud {
+    position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px 12px; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px);
+    box-shadow: 0 6px 24px rgba(15,23,42,0.08); border-bottom: 3px solid rgba(255,255,255,0.95); gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; color: #0c4a6e; }
+  .brand-badge {
+    width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #fde047, #f97316);
+    display: grid; place-items: center; font-size: 1.45rem; box-shadow: 0 4px 0 #c2410c;
+  }
+  .hud-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px;
+    font-weight: 900; font-size: 0.92rem; background: #fef3c7; color: #92400e; border: 2px solid #fbbf24; box-shadow: 0 3px 0 #d97706;
+  }
+
+  .btn {
+    cursor: pointer; border: none; border-radius: 999px; padding: 10px 22px; font-weight: 900; font-size: 0.96rem;
+    color: white; transition: transform 0.12s ease, filter 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(3px); }
+  .btn-gold { background: linear-gradient(180deg, #fde047, #f59e0b); box-shadow: 0 4px 0 #b45309; color: #451a03; }
+  .btn-blue { background: linear-gradient(180deg, #60a5fa, #2563eb); box-shadow: 0 4px 0 #1e40af; }
+  .btn-pink { background: linear-gradient(180deg, #f472b6, #db2777); box-shadow: 0 4px 0 #9d174d; }
+  .btn-green { background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 4px 0 #047857; }
+
+  .container { position: relative; z-index: 10; max-width: 1140px; margin: 0 auto; padding: 30px 20px 64px; }
+  .hero { text-align: center; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 900; color: #0c4a6e; text-shadow: 0 4px 0 #fff, 0 8px 24px rgba(14,165,233,0.32); margin-bottom: 14px; }
+  .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 20px; }
+  .room-card {
+    background: var(--card-bg); border-radius: 28px; padding: 14px; border: 4px solid #fff;
+    box-shadow: 0 14px 32px rgba(15,23,42,0.14); transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1); cursor: pointer; position: relative;
+  }
+  .room-card:hover { transform: translateY(-8px) scale(1.02); }
+  .level-badge { position: absolute; top: 22px; left: 22px; padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; color: white; z-index: 2; }
+  .star-count-badge { position: absolute; top: 22px; right: 22px; background: rgba(255,255,255,0.95); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; color: #b45309; z-index: 2; }
+  .room-thumb { width: 100%; aspect-ratio: 4/3; border-radius: 20px; display: grid; place-items: center; font-size: 4.2rem; margin-bottom: 12px; }
+  .room-card h3 { font-size: 1.18rem; font-weight: 900; text-align: center; margin-bottom: 12px; color: #0f172a; }
+  .room-card .btn { width: 100%; justify-content: center; }
+
+  .room-view { display: none; }
+  .room-view.active { display: block; }
+  .home-view.hidden { display: none; }
+
+  .stage-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+  .stage-title { font-size: 1.85rem; font-weight: 900; color: #0c4a6e; text-shadow: 0 3px 0 #fff; }
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 16/9; min-height: 360px; border-radius: 32px; overflow: hidden;
+    border: 6px solid #fff; box-shadow: 0 22px 48px rgba(15,23,42,0.22); background: #bae6fd;
+  }
+  .stage svg.scene-bg { width: 100%; height: 100%; display: block; }
+
+  .hotspot {
+    position: absolute; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(254,240,138,0.98) 0%, rgba(251,191,36,0.72) 58%, rgba(251,191,36,0) 76%);
+    border: 3px dashed #fff; cursor: pointer; display: grid; place-items: center; font-size: 2rem;
+    animation: pulseSpot 1.5s infinite ease-in-out; z-index: 5; box-shadow: 0 0 26px rgba(251,191,36,0.9);
+  }
+  .hotspot.found { background: radial-gradient(circle, rgba(167,243,208,0.96) 0%, rgba(16,185,129,0.55) 62%, transparent 76%); border-style: solid; animation: none; }
+  @keyframes pulseSpot { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.16); } }
+
+  .level-gallery { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.78); backdrop-filter: blur(8px);
+    display: none; place-items: center; z-index: 100; padding: 20px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal-card {
+    background: #fff; border-radius: 30px; padding: 18px; max-width: 580px; width: 100%;
+    border: 6px solid #fde68a; box-shadow: 0 26px 68px rgba(0,0,0,0.42); text-align: center;
+  }
+  .modal-wish {
+    display: none; font-size: 1.55rem; font-weight: 900; color: #be185d;
+    margin-bottom: 12px; text-shadow: 0 2px 0 #fde68a;
+  }
+  .modal-wish.show { display: block; }
+  .modal-photo { width: 100%; max-height: 64vh; object-fit: contain; border-radius: 20px; background: #f8fafc; margin-bottom: 14px; }
+  .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div id="flowerLayer"></div>
+
+<!-- Entry Birthday Card Screen -->
+<section class="entry-gate" id="entryGate">
+  <div class="entry-card">
+    <div class="card-top-decor">🎈🎂🥳🎉🌻</div>
+    <div class="entry-wish">শুভ জন্মদিন! ✨</div>
+    <div class="entry-name">Shinthy Kethy Raj</div>
+    <div class="decor-badges">
+      <span class="decor-badge">👑 Princess</span>
+      <span class="decor-badge">⭐ Level 1-4</span>
+      <span class="decor-badge">🎁 Party</span>
+    </div>
+    <button class="btn-enter" onclick="enterWorld()">🚀 ENTER THE WORLD 🎈</button>
+  </div>
+</section>
+
+<div class="clouds">
+  <div class="cloud" style="width:150px;height:48px;top:11%;animation-duration:38s;"></div>
+  <div class="cloud" style="width:200px;height:58px;top:25%;animation-duration:50s;animation-delay:-18s;"></div>
+  <div class="cloud" style="width:130px;height:40px;top:42%;animation-duration:34s;animation-delay:-8s;"></div>
+</div>
+
+<div class="bunting">
+  <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+  <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+  <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+</div>
+
+<header class="hud">
+  <div class="brand"><div class="brand-badge">👑</div><span>Shinthy Kethy Raj</span></div>
+  <div class="hud-controls">
+    <div class="pill">⭐ <span id="starCount">0</span> / 27</div>
+    <button class="btn btn-pink" onclick="partyBlast()">🎆 Blast</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="home-view" id="homeView">
+    <div class="hero">
+      <h1>Shinthy Kethy Raj</h1>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="openRoom(0)">🚀 Level 1</button>
+        <button class="btn btn-green" onclick="openSurprise()">📸 Surprise</button>
+      </div>
+    </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </section>
+
+  <section class="room-view" id="roomView">
+    <div class="stage-header">
+      <button class="btn btn-blue" onclick="goHome()">⬅ Home</button>
+      <div class="stage-title" id="stageTitle">The Bedroom</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-gold" onclick="prevRoom()">◀</button>
+        <button class="btn btn-gold" onclick="nextRoom()">▶</button>
+      </div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="photoModal" onclick="closeModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div id="modalWish" class="modal-wish">🎂 শুভ জন্মদিন 🎈</div>
+    <img id="modalImg" class="modal-photo" src="" alt="Shinthy Kethy Raj" />
+    <div class="modal-actions" id="modalActions">
+      <button class="btn btn-pink" onclick="forceCloseModal()">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<audio id="surpriseMusic" src="assets/sounds/music.mp3" loop preload="auto"></audio>
+
+<script>
+  let foundStars = new Set(), currentRoom = 0, audioCtx = null;
+  const surpriseMusic = document.getElementById('surpriseMusic');
+  
+  // মিউজিকের সাউন্ড লেভেল (25% ভলিউম - মৃদু ও মিষ্টি ব্যাকগ্রাউন্ড মিউজিক)
+  surpriseMusic.volume = 0.25;
+
+  function enterWorld() {
+    document.getElementById('entryGate').classList.add('hidden');
+    partyBlast();
+    surpriseMusic.currentTime = 0;
+    surpriseMusic.play().catch((err) => { console.log("Audio play deferred", err); });
+  }
+
+  function playChime(freq = 587) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.32);
+    } catch (e) {}
+  }
+
+  const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+  function burstConfetti(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 65) {
+    const colors = ['#fde047', '#fb7185', '#38bdf8', '#34d399', '#a78bfa', '#fb923c'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2, speed = 4 + Math.random() * 10;
+      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4, size: 6 + Math.random() * 8, color: colors[i % colors.length], life: 70 + Math.random() * 40 });
+    }
+  }
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) { p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.life -= 1; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size * 0.72); }
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+
+  const flowerEmojis = ['🌸', '🌺', '🌻', '🌷', '🌼', '💐', '🎈', '✨'];
+  const flowerLayer = document.getElementById('flowerLayer');
+  function spawnFlowers(total = 20) {
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement('div');
+      el.className = 'flower';
+      el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+      el.style.left = (Math.random() * 96) + 'vw';
+      el.style.setProperty('--drift', ((Math.random() - 0.5) * 180) + 'px');
+      const dur = 3.2 + Math.random() * 2.8;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = (Math.random() * 0.7) + 's';
+      flowerLayer.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 0.9) * 1000);
+    }
+  }
+  function partyBlast() {
+    playChime(784);
+    burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.45, 60);
+    burstConfetti(window.innerWidth * 0.75, window.innerHeight * 0.45, 60);
+    spawnFlowers(26);
+  }
+
+  const rooms = [
+    {
+      name: 'The Bedroom', level: 'Level 1', badgeColor: '#3b82f6', icon: '🛏️',
+      bgGradient: 'linear-gradient(135deg, #60a5fa, #dbeafe)',
+      svg: `<svg class="scene-bg" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="465" fill="#7dd3fc"/><rect y="465" width="1200" height="210" fill="#fcd34d"/><rect x="85" y="95" width="210" height="280" rx="26" fill="#e0f2fe" stroke="#f59e0b" stroke-width="16"/><rect x="370" y="240" width="460" height="200" rx="46" fill="#1d4ed8"/><rect x="340" y="340" width="520" height="190" rx="26" fill="#ffffff" stroke="#93c5fd" stroke-width="8"/><rect x="340" y="425" width="520" height="65" rx="14" fill="#fbbf24"/></svg>`,
+      spots: [
+        { id: 'r0-0', x: 50, y: 38, icon: '⭐', photo: 'assets/photos/photo-01.jpg' },
+        { id: 'r0-1', x: 18, y: 66, icon: '🎁', photo: 'assets/photos/photo-02.jpg' },
+        { id: 'r0-2', x: 82, y: 66, icon: '🎈', photo: 'assets/photos/photo-03.jpg' },
+        { id: 'r0-3', x: 34, y: 78, icon: '🧸', photo: 'assets/photos/photo-04.jpg' },
+        { id: 'r0-4', x: 66, y: 78, icon: '🎀', photo: 'assets/photos/photo-05.jpg' },
+        { id: 'r0-5', x: 18, y: 28, icon: '🌙', photo: 'assets/photos/photo-06.jpg' },
+        { id: 'r0-6', x: 82, y: 28, icon: '✨', photo: 'assets/photos/photo-07.jpg' }
+      ]
+    },
+    {
+      name: 'The Playroom', level: 'Level 2', badgeColor: '#f59e0b', icon: '🧸',
+      bgGradient: 'linear-gradient(135deg, #fde047, #fed7aa)',
+      svg: `<svg class="scene-bg" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="470" fill="#fef08a"/><rect y="470" width="1200" height="205" fill="#fbcfe8"/><polygon points="220,255 445,480 350,480 180,305" fill="#f97316"/><rect x="735" y="135" width="290" height="196" rx="22" fill="#1e293b" stroke="#f59e0b" stroke-width="14"/></svg>`,
+      spots: [
+        { id: 'r1-0', x: 25, y: 40, icon: '🛝', photo: 'assets/photos/photo-08.jpg' },
+        { id: 'r1-1', x: 73, y: 36, icon: '🌟', photo: 'assets/photos/photo-09.jpg' },
+        { id: 'r1-2', x: 52, y: 66, icon: '🧸', photo: 'assets/photos/photo-10.jpg' },
+        { id: 'r1-3', x: 20, y: 76, icon: '🎨', photo: 'assets/photos/photo-11.jpg' },
+        { id: 'r1-4', x: 80, y: 74, icon: '🧩', photo: 'assets/photos/photo-12.jpg' },
+        { id: 'r1-5', x: 50, y: 24, icon: '🎪', photo: 'assets/photos/photo-13.jpg' },
+        { id: 'r1-6', x: 90, y: 42, icon: '🪀', photo: 'assets/photos/photo-14.jpg' }
+      ]
+    },
+    {
+      name: 'The Party Banquet', level: 'Level 3', badgeColor: '#ec4899', icon: '🎂',
+      bgGradient: 'linear-gradient(135deg, #fbcfe8, #fef3c7)',
+      svg: `<svg class="scene-bg" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="460" fill="#fce7f3"/><rect y="460" width="1200" height="215" fill="#fcd34d"/><rect x="250" y="340" width="700" height="175" rx="24" fill="#38bdf8"/><rect x="505" y="205" width="190" height="115" rx="22" fill="#ffffff" stroke="#f472b6" stroke-width="10"/></svg>`,
+      spots: [
+        { id: 'r2-0', x: 50, y: 34, icon: '🎂', photo: 'assets/photos/photo-15.jpg' },
+        { id: 'r2-1', x: 20, y: 60, icon: '🎈', photo: 'assets/photos/photo-16.jpg' },
+        { id: 'r2-2', x: 80, y: 60, icon: '🧁', photo: 'assets/photos/photo-17.jpg' },
+        { id: 'r2-3', x: 36, y: 78, icon: '🍭', photo: 'assets/photos/photo-18.jpg' },
+        { id: 'r2-4', x: 64, y: 78, icon: '🍬', photo: 'assets/photos/photo-19.jpg' },
+        { id: 'r2-5', x: 16, y: 30, icon: '🎉', photo: 'assets/photos/photo-20.jpg' },
+        { id: 'r2-6', x: 84, y: 30, icon: '🎊', photo: 'assets/photos/photo-21.jpg' }
+      ]
+    },
+    {
+      name: 'The Treehouse Playground', level: 'Level 4', badgeColor: '#10b981', icon: '🌳',
+      bgGradient: 'linear-gradient(135deg, #6ee7b7, #bae6fd)',
+      svg: `<svg class="scene-bg" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="470" fill="#bae6fd"/><rect y="470" width="1200" height="205" fill="#4ade80"/><rect x="535" y="205" width="150" height="295" fill="#92400e"/><circle cx="610" cy="180" r="165" fill="#16a34a"/></svg>`,
+      spots: [
+        { id: 'r3-0', x: 51, y: 32, icon: '🏡', photo: 'assets/photos/photo-22.jpg' },
+        { id: 'r3-1', x: 22, y: 74, icon: '🎪', photo: 'assets/photos/photo-23.jpg' },
+        { id: 'r3-2', x: 78, y: 72, icon: '💎', photo: 'assets/photos/photo-24.jpg' },
+        { id: 'r3-3', x: 38, y: 56, icon: '🦋', photo: 'assets/photos/photo-25.jpg' },
+        { id: 'r3-4', x: 64, y: 56, icon: '🌸', photo: 'assets/photos/photo-26.jpg' },
+        { id: 'r3-5', x: 50, y: 80, icon: '👑', photo: 'assets/photos/photo-27.jpg' },
+        { id: 'r3-6', x: 90, y: 34, icon: '💌', photo: 'assets/photos/card-special.jpg', isSpecial: true }
+      ]
+    }
+  ];
+
+  const allTaskPhotos = rooms.flatMap(r => r.spots.map(s => s.photo));
+
+  function renderHome() {
+    document.getElementById('roomGrid').innerHTML = rooms.map((r, i) => {
+      const count = r.spots.filter(s => foundStars.has(s.id)).length;
+      return `
+        <div class="room-card" onclick="openRoom(${i})">
+          <span class="level-badge" style="background:${r.badgeColor}">${r.level}</span>
+          <span class="star-count-badge">⭐ ${count}/${r.spots.length}</span>
+          <div class="room-thumb" style="background:${r.bgGradient}">${r.icon}</div>
+          <h3>${r.name}</h3>
+          <button class="btn btn-gold">Visit Room →</button>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('starCount').textContent = foundStars.size;
+  }
+
+  function openRoom(idx) {
+    currentRoom = idx;
+    const room = rooms[idx];
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('roomView').classList.add('active');
+    document.getElementById('stageTitle').textContent = `${room.level}: ${room.name}`;
+    document.getElementById('stage').innerHTML = room.svg + room.spots.map((s, sIdx) => `
+      <button class="hotspot ${foundStars.has(s.id) ? 'found' : ''}"
+              style="left:${s.x}%; top:${s.y}%;"
+              onclick="clickSpot(event, '${s.id}', ${sIdx})">
+        ${foundStars.has(s.id) ? '✅' : s.icon}
+      </button>
+    `).join('');
+    playChime(520 + idx * 70);
+  }
+
+  function clickSpot(e, id, spotIdx) {
+    const rect = e.target.getBoundingClientRect();
+    burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+    spawnFlowers(6);
+    playChime(740);
+    foundStars.add(id);
+    document.getElementById('starCount').textContent = foundStars.size;
+    openRoom(currentRoom);
+
+    const spot = rooms[currentRoom].spots[spotIdx];
+    openSingleModal(spot.photo, Boolean(spot.isSpecial));
+  }
+
+  function openSurprise() {
+    partyBlast();
+    const randomPhoto = allTaskPhotos[Math.floor(Math.random() * allTaskPhotos.length)];
+    openSingleModal(randomPhoto, true);
+  }
+
+  function openSingleModal(src, isSurprise) {
+    document.getElementById('modalImg').src = src;
+    const wishEl = document.getElementById('modalWish');
+    if (isSurprise) {
+      wishEl.classList.add('show');
+    } else {
+      wishEl.classList.remove('show');
+    }
+    document.getElementById('photoModal').classList.add('open');
+  }
+
+  function goHome() { document.getElementById('roomView').classList.remove('active'); document.getElementById('homeView').classList.remove('hidden'); renderHome(); playChime(440); }
+  function prevRoom() { openRoom((currentRoom + rooms.length - 1) % rooms.length); }
+  function nextRoom() { openRoom((currentRoom + 1) % rooms.length); }
+
+  function forceCloseModal() {
+    document.getElementById('photoModal').classList.remove('open');
+  }
+  function closeModal(e) { if (e.target.id === 'photoModal') forceCloseModal(); }
+
+  renderHome();
+</script>
+</body>
+</html>
